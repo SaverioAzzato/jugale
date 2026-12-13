@@ -123,6 +123,10 @@ components/licences and commit both generated files. The full build and release 
 artifacts. The readable notice preserves upstream licence/notice texts; the SPDX file is the
 machine-readable software bill of materials.
 
+For crates that omit notices present at their upstream revision, `scripts/upstream-cargo-notices.txt`
+records the reviewed texts, pinned sources and exact package versions. The build reproduces that
+appendix and checks it against the current lockfile. Review those entries when updating the crates.
+
 ### Dependency advisories reviewed for 1.15.1
 
 - **npm tooling.** Vite, Vitest and compatible transitive updates resolve the reported development
