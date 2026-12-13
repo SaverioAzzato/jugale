@@ -9,7 +9,7 @@ Preserved texts below are copied verbatim from dependency packages and deduplica
 A component without a packaged text is still listed with its declared SPDX expression and source.
 
 Generated from: package-lock.json and src-tauri/Cargo.lock
-Dependency fingerprint: sha256:b25b7b841c5cff6938476fef7b9e76549531d9eb223ced010a189d82a62e0a5d
+Dependency fingerprint: sha256:6818bd63411c8aa8c056f03c825d59dd37193b4ee2b1fd329fc428a75eb501b4
 Components: 588 (39 npm, 549 Cargo)
 
 COMPONENT INVENTORY
@@ -4420,25 +4420,25 @@ Exact source archive: https://registry.npmjs.org/@marijn/find-cluster-break/-/fi
 Authors: Marijn Haverbeke <marijn@haverbeke.berlin>
 Preserved files: LICENSE
 
-[npm] @tauri-apps/api 2.11.1
-Package: pkg:npm/%40tauri-apps/api@2.11.1
+[npm] @tauri-apps/api 2.13.0
+Package: pkg:npm/%40tauri-apps/api@2.13.0
 Declared licence: Apache-2.0 OR MIT
 Source: https://github.com/tauri-apps/tauri
-Exact source archive: https://registry.npmjs.org/@tauri-apps/api/-/api-2.11.1.tgz
-Preserved files: LICENSE_APACHE-2.0, LICENSE_MIT
+Exact source archive: https://registry.npmjs.org/@tauri-apps/api/-/api-2.13.0.tgz
+Preserved files: LICENSE-APACHE-2.0, LICENSE-MIT
 
-[npm] @tauri-apps/plugin-dialog 2.7.1
-Package: pkg:npm/%40tauri-apps/plugin-dialog@2.7.1
+[npm] @tauri-apps/plugin-dialog 2.9.0
+Package: pkg:npm/%40tauri-apps/plugin-dialog@2.9.0
 Declared licence: MIT OR Apache-2.0
 Source: https://github.com/tauri-apps/plugins-workspace
-Exact source archive: https://registry.npmjs.org/@tauri-apps/plugin-dialog/-/plugin-dialog-2.7.1.tgz
+Exact source archive: https://registry.npmjs.org/@tauri-apps/plugin-dialog/-/plugin-dialog-2.9.0.tgz
 Preserved files: LICENSE.spdx
 
-[npm] @tauri-apps/plugin-fs 2.5.1
-Package: pkg:npm/%40tauri-apps/plugin-fs@2.5.1
+[npm] @tauri-apps/plugin-fs 2.8.0
+Package: pkg:npm/%40tauri-apps/plugin-fs@2.8.0
 Declared licence: MIT OR Apache-2.0
 Source: https://github.com/tauri-apps/plugins-workspace
-Exact source archive: https://registry.npmjs.org/@tauri-apps/plugin-fs/-/plugin-fs-2.5.1.tgz
+Exact source archive: https://registry.npmjs.org/@tauri-apps/plugin-fs/-/plugin-fs-2.8.0.tgz
 Preserved files: LICENSE.spdx
 
 [npm] @tauri-apps/plugin-http 2.5.9
@@ -4462,11 +4462,11 @@ Source: https://github.com/tauri-apps/plugins-workspace
 Exact source archive: https://registry.npmjs.org/@tauri-apps/plugin-process/-/plugin-process-2.3.1.tgz
 Preserved files: LICENSE.spdx
 
-[npm] @tauri-apps/plugin-updater 2.10.1
-Package: pkg:npm/%40tauri-apps/plugin-updater@2.10.1
+[npm] @tauri-apps/plugin-updater 2.14.1
+Package: pkg:npm/%40tauri-apps/plugin-updater@2.14.1
 Declared licence: MIT OR Apache-2.0
 Source: https://github.com/tauri-apps/plugins-workspace
-Exact source archive: https://registry.npmjs.org/@tauri-apps/plugin-updater/-/plugin-updater-2.10.1.tgz
+Exact source archive: https://registry.npmjs.org/@tauri-apps/plugin-updater/-/plugin-updater-2.14.1.tgz
 Preserved files: LICENSE.spdx
 
 [npm] @types/prop-types 15.7.15
@@ -5025,7 +5025,7 @@ Applies to:
 - pkg:cargo/time-core@0.1.9 (LICENSE-Apache)
 - pkg:cargo/time-macros@0.2.30 (LICENSE-Apache)
 - pkg:cargo/time@0.3.51 (LICENSE-Apache)
-- pkg:npm/%40tauri-apps/api@2.11.1 (LICENSE_APACHE-2.0)
+- pkg:npm/%40tauri-apps/api@2.13.0 (LICENSE-APACHE-2.0)
 
 
                                  Apache License
@@ -15111,7 +15111,7 @@ Applies to:
 - pkg:cargo/tauri-runtime@2.13.1 (LICENSE-MIT)
 - pkg:cargo/tauri-utils@2.11.1 (LICENSE-MIT)
 - pkg:cargo/tauri@2.13.1 (LICENSE-MIT)
-- pkg:npm/%40tauri-apps/api@2.11.1 (LICENSE_MIT)
+- pkg:npm/%40tauri-apps/api@2.13.0 (LICENSE-MIT)
 
 MIT License
 
@@ -21680,12 +21680,12 @@ Applies to:
 - pkg:cargo/tauri-plugin-persisted-scope@2.5.0 (LICENSE.spdx)
 - pkg:cargo/tauri-plugin-process@2.3.1 (LICENSE.spdx)
 - pkg:cargo/tauri-plugin-updater@2.14.1 (LICENSE.spdx)
-- pkg:npm/%40tauri-apps/plugin-dialog@2.7.1 (LICENSE.spdx)
-- pkg:npm/%40tauri-apps/plugin-fs@2.5.1 (LICENSE.spdx)
+- pkg:npm/%40tauri-apps/plugin-dialog@2.9.0 (LICENSE.spdx)
+- pkg:npm/%40tauri-apps/plugin-fs@2.8.0 (LICENSE.spdx)
 - pkg:npm/%40tauri-apps/plugin-http@2.5.9 (LICENSE.spdx)
 - pkg:npm/%40tauri-apps/plugin-opener@2.5.4 (LICENSE.spdx)
 - pkg:npm/%40tauri-apps/plugin-process@2.3.1 (LICENSE.spdx)
-- pkg:npm/%40tauri-apps/plugin-updater@2.10.1 (LICENSE.spdx)
+- pkg:npm/%40tauri-apps/plugin-updater@2.14.1 (LICENSE.spdx)
 
 SPDXVersion: SPDX-2.1
 DataLicense: CC0-1.0

@@ -87,6 +87,9 @@ dependencies that can pass with an old `node_modules` but fail on a fresh GitHub
 local early-warning layer, while CI remains authoritative and now also runs for every push to
 `develop`. Use `--no-verify` only for a diagnosed emergency; never use it when cutting a release.
 
+`npm run check:versions` also compares the locked Tauri Rust and npm bindings. Match their
+major and minor versions when updating either lockfile so the native CLI can build the app.
+
 The same checks can be run explicitly:
 
 ```bash

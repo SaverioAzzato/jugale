@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "JUGALE third-party dependency SBOM",
-  "documentNamespace": "https://github.com/SaverioAzzato/jugale/sbom/sha256-b25b7b841c5cff6938476fef7b9e76549531d9eb223ced010a189d82a62e0a5d",
+  "documentNamespace": "https://github.com/SaverioAzzato/jugale/sbom/sha256-6818bd63411c8aa8c056f03c825d59dd37193b4ee2b1fd329fc428a75eb501b4",
   "creationInfo": {
-    "created": "2026-12-13T15:44:37Z",
+    "created": "2026-12-13T19:20:45Z",
     "creators": [
       "Tool: JUGALE scripts/generate-legal-artifacts.mjs"
     ]
@@ -574,13 +574,13 @@
     "SPDXRef-Package-24bc37492fdef029621bed3c",
     "SPDXRef-Package-6f1a565e25aa4937b937915e",
     "SPDXRef-Package-043c28465b2374bf5bc7af30",
-    "SPDXRef-Package-f5baafbe087471f0e9ee5d48",
-    "SPDXRef-Package-6186830589af106976fc3976",
-    "SPDXRef-Package-51b8be319b8f578d9834a618",
+    "SPDXRef-Package-d61186cf33cb6156a7ccf0cc",
+    "SPDXRef-Package-c48136460b02ec928b28447f",
+    "SPDXRef-Package-02a82038f2d5f58d3887d0c6",
     "SPDXRef-Package-ff17a33b6f1dbdc89ec3ca66",
     "SPDXRef-Package-a6416e08f9727134ab2bf245",
     "SPDXRef-Package-bf1836973316b04a8947e9bc",
-    "SPDXRef-Package-e9b0696dcf2e3a60badcc2fe",
+    "SPDXRef-Package-1cfe9d4632c2fd48801bfb54",
     "SPDXRef-Package-9ffbcc43665f9719054fe25b",
     "SPDXRef-Package-103fce204b27eb3b9591dfce",
     "SPDXRef-Package-6d730d404db4ac19aeeb703d",
@@ -10737,9 +10737,9 @@
     },
     {
       "name": "@tauri-apps/api",
-      "SPDXID": "SPDXRef-Package-f5baafbe087471f0e9ee5d48",
-      "versionInfo": "2.11.1",
-      "downloadLocation": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.11.1.tgz",
+      "SPDXID": "SPDXRef-Package-d61186cf33cb6156a7ccf0cc",
+      "versionInfo": "2.13.0",
+      "downloadLocation": "https://registry.npmjs.org/@tauri-apps/api/-/api-2.13.0.tgz",
       "filesAnalyzed": false,
       "licenseConcluded": "Apache-2.0 OR MIT",
       "licenseDeclared": "Apache-2.0 OR MIT",
@@ -10749,15 +10749,15 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40tauri-apps/api@2.11.1"
+          "referenceLocator": "pkg:npm/%40tauri-apps/api@2.13.0"
         }
       ]
     },
     {
       "name": "@tauri-apps/plugin-dialog",
-      "SPDXID": "SPDXRef-Package-6186830589af106976fc3976",
-      "versionInfo": "2.7.1",
-      "downloadLocation": "https://registry.npmjs.org/@tauri-apps/plugin-dialog/-/plugin-dialog-2.7.1.tgz",
+      "SPDXID": "SPDXRef-Package-c48136460b02ec928b28447f",
+      "versionInfo": "2.9.0",
+      "downloadLocation": "https://registry.npmjs.org/@tauri-apps/plugin-dialog/-/plugin-dialog-2.9.0.tgz",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -10767,15 +10767,15 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40tauri-apps/plugin-dialog@2.7.1"
+          "referenceLocator": "pkg:npm/%40tauri-apps/plugin-dialog@2.9.0"
         }
       ]
     },
     {
       "name": "@tauri-apps/plugin-fs",
-      "SPDXID": "SPDXRef-Package-51b8be319b8f578d9834a618",
-      "versionInfo": "2.5.1",
-      "downloadLocation": "https://registry.npmjs.org/@tauri-apps/plugin-fs/-/plugin-fs-2.5.1.tgz",
+      "SPDXID": "SPDXRef-Package-02a82038f2d5f58d3887d0c6",
+      "versionInfo": "2.8.0",
+      "downloadLocation": "https://registry.npmjs.org/@tauri-apps/plugin-fs/-/plugin-fs-2.8.0.tgz",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -10785,7 +10785,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40tauri-apps/plugin-fs@2.5.1"
+          "referenceLocator": "pkg:npm/%40tauri-apps/plugin-fs@2.8.0"
         }
       ]
     },
@@ -10845,9 +10845,9 @@
     },
     {
       "name": "@tauri-apps/plugin-updater",
-      "SPDXID": "SPDXRef-Package-e9b0696dcf2e3a60badcc2fe",
-      "versionInfo": "2.10.1",
-      "downloadLocation": "https://registry.npmjs.org/@tauri-apps/plugin-updater/-/plugin-updater-2.10.1.tgz",
+      "SPDXID": "SPDXRef-Package-1cfe9d4632c2fd48801bfb54",
+      "versionInfo": "2.14.1",
+      "downloadLocation": "https://registry.npmjs.org/@tauri-apps/plugin-updater/-/plugin-updater-2.14.1.tgz",
       "filesAnalyzed": false,
       "licenseConcluded": "MIT OR Apache-2.0",
       "licenseDeclared": "MIT OR Apache-2.0",
@@ -10857,7 +10857,7 @@
         {
           "referenceCategory": "PACKAGE-MANAGER",
           "referenceType": "purl",
-          "referenceLocator": "pkg:npm/%40tauri-apps/plugin-updater@2.10.1"
+          "referenceLocator": "pkg:npm/%40tauri-apps/plugin-updater@2.14.1"
         }
       ]
     },
@@ -14005,17 +14005,17 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-Package-f5baafbe087471f0e9ee5d48"
+      "relatedSpdxElement": "SPDXRef-Package-d61186cf33cb6156a7ccf0cc"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-Package-6186830589af106976fc3976"
+      "relatedSpdxElement": "SPDXRef-Package-c48136460b02ec928b28447f"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-Package-51b8be319b8f578d9834a618"
+      "relatedSpdxElement": "SPDXRef-Package-02a82038f2d5f58d3887d0c6"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -14035,7 +14035,7 @@
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
       "relationshipType": "DESCRIBES",
-      "relatedSpdxElement": "SPDXRef-Package-e9b0696dcf2e3a60badcc2fe"
+      "relatedSpdxElement": "SPDXRef-Package-1cfe9d4632c2fd48801bfb54"
     },
     {
       "spdxElementId": "SPDXRef-DOCUMENT",
@@ -14128,5 +14128,5 @@
       "relatedSpdxElement": "SPDXRef-Package-8a5cff91433a3f15141a8987"
     }
   ],
-  "comment": "Generated from package-lock.json and src-tauri/Cargo.lock. Lock fingerprint: sha256:b25b7b841c5cff6938476fef7b9e76549531d9eb223ced010a189d82a62e0a5d"
+  "comment": "Generated from package-lock.json and src-tauri/Cargo.lock. Lock fingerprint: sha256:6818bd63411c8aa8c056f03c825d59dd37193b4ee2b1fd329fc428a75eb501b4"
 }
