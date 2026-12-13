@@ -32,6 +32,8 @@ The bundled example character data contains selected, shortened, translated, ada
 
 The preceding description identifies JUGALE's modifications as required by [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode).
 
+The bundled examples include the attribution and the description of changes in `meta.attribution`. These example-specific metadata travel with the exported JSON.
+
 JUGALE does not currently bundle SRD 5.2.1-derived example content. If that changes, the separate attribution statement printed in the SRD 5.2.1 legal notice must be added here and alongside the distributed content.
 
 ## Why this is not a Fan Content Policy notice
@@ -66,5 +68,7 @@ On Android, sharing a prompt or importing a returned `character.json` happens on
 JUGALE has no project account system, advertising SDK, or analytics backend. Character data stays in the file or folder the user opens, apart from an explicit export/share action and the limited GitHub release check used for updates. User-supplied external links are opened only on request.
 
 The web app and release downloads are hosted by GitHub. GitHub Pages records visitors' IP addresses for security purposes, and requests to Pages, Releases, or the GitHub API are handled under [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). The JUGALE project does not receive a character file through those requests and does not add its own tracking.
+
+See the [privacy notice](PRIVACY.md) for what Recent stores, how to clear it, and how to ask a privacy question.
 
 The MIT licence supplies the application “as is,” without warranty. CC BY 4.0 separately contains its own disclaimer of warranties and limitation of liability for SRD material.

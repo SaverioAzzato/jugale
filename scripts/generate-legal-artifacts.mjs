@@ -19,6 +19,9 @@ const checkOnly = process.argv.includes("--check");
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const readNormalized = (path) => readFileSync(path, "utf8").replace(/\r\n?/g, "\n");
+const upstreamNotices = readNormalized(join(root, "scripts", "upstream-cargo-notices.txt")).trimEnd();
+const upstreamPurls = [...upstreamNotices.matchAll(/^Upstream notice for: (pkg:cargo\/\S+)$/gm)]
+  .map((match) => match[1]);
 const lockFingerprint = sha256(
   [
     "package-lock.json\0",
@@ -176,6 +179,13 @@ function checkArtifacts() {
     .map((ref) => ref.referenceLocator)
     .sort();
   const expectedPurls = expectedPurlsFromLocks();
+  const staleUpstreamPurls = upstreamPurls.filter((purl) => !expectedPurls.includes(purl));
+  if (staleUpstreamPurls.length) {
+    fail(`review upstream notices for crates no longer in Cargo.lock: ${staleUpstreamPurls.join(", ")}.`);
+  }
+  if (!notices.endsWith(`${upstreamNotices}\n`)) {
+    fail("the upstream licence appendix is stale; run `npm run legal:generate`.");
+  }
   if (JSON.stringify(actualPurls) !== JSON.stringify(expectedPurls)) {
     fail("the SPDX component list does not match package-lock.json and Cargo.lock; run `npm run legal:generate`.");
   }
@@ -243,6 +253,7 @@ function renderNotices(components) {
     for (const use of group.uses.sort()) lines.push(`- ${use}`);
     lines.push("", group.text, "", "--------------------------------------------------------------------------------", "");
   }
+  lines.push("SUPPLEMENTAL UPSTREAM LICENCE TEXTS", "==================================", "", upstreamNotices);
   return `${lines.join("\n").trimEnd()}\n`;
 }
 

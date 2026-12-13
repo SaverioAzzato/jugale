@@ -1,12 +1,12 @@
 [package]
 name = "jugale"
-version = "1.15.0"
+version = "1.15.1"
 description = "JUGALE — your character, always yours. A character-sheet platform where character.json is the single source of truth."
 authors = ["Saverio Azzato"]
 license = "MIT"
 repository = "https://github.com/SaverioAzzato/jugale"
 edition = "2021"
-rust-version = "1.77.2"
+rust-version = "1.94"
 
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
@@ -29,6 +29,9 @@ tauri-plugin-updater = "2.10.1"
 tauri-plugin-process = "2.3.1"
 tauri-plugin-opener = "2.5.4"
 
+[target.'cfg(any(target_os = "linux", target_os = "macos", target_os = "windows"))'.dependencies]
+tauri-plugin-persisted-scope = "2.5.0"
+
 [target.'cfg(target_os = "android")'.dependencies]
 tauri-plugin-android-fs = "=28.2.2"
 tauri-plugin-android-updater = { path = "plugins/android-updater" }
@@ -36,3 +39,7 @@ tauri-plugin-android-share = { path = "plugins/android-share" }
 # The update check hits the GitHub API from Rust (not the webview's fetch, which is unreliable on
 # Android). Desktop uses the native updater plugin instead, so this is Android-only.
 tauri-plugin-http = "2"
+
+[dev-dependencies]
+tauri = { version = "2.11.3", features = ["test"] }
+tempfile = "3"
