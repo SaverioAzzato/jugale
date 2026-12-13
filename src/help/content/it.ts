@@ -210,7 +210,7 @@ export const helpIt: HelpCatalog = assertHelpCatalog({
         },
         {
           title: "Personaggi recenti",
-          bullets: ["Premi una voce in Recenti per riaprirla velocemente.", "Rimuovere una voce da Recenti non elimina il personaggio originale né le immagini."],
+          bullets: ["Premi una voce in Recenti per riaprirla velocemente. Se l'accesso è scaduto, seleziona di nuovo il file o la cartella.", "Usa Svuota per rimuovere le voci e le eventuali copie conservate in Recenti. I file originali restano al loro posto.", "Apri Privacy dalla schermata iniziale per sapere cosa JUGALE conserva sul dispositivo."],
           links: [{ topicId: "manage", label: "Come funzionano le versioni" }],
         },
       ],

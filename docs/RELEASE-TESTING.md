@@ -25,6 +25,7 @@ Legend: ☐ = check on the built artifact from the draft Release (not `npm run d
   opened". (If it says "damaged", the ad-hoc signing in `release.yml` regressed.)
 - ☐ Open a character `character.json`; edit HP; confirm it saves in place (reopen shows the change).
 - ☐ Open a character *folder* — portrait shows.
+- ☐ Quit and reopen the app. A file and folder selected on this build reopen from Recent, and their saves still land in the original locations. If an entry from an older install needs access again, reselect it once from the welcome screen and retry after restarting.
 - ☐ With Character versions enabled, **Save version** accepts an optional title and creates
   `history/` on first use; Versions shows compact cards. Restore once with Yes (a `before-restore`
   snapshot appears), once with No (none appears), and verify Cancel changes nothing. Delete a test

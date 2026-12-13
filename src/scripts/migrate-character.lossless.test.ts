@@ -23,12 +23,13 @@ describe("scripts/migrate-character.ts — fail-closed migration", () => {
     writeFileSync(file, `${JSON.stringify(raw, null, 2)}\n`);
 
     const run = spawnSync(
-      resolve("node_modules/.bin/vite-node"),
-      ["--script", "scripts/migrate-character.ts", file],
+      process.execPath,
+      ["--import", "tsx", "scripts/migrate-character.ts", file],
       { cwd: resolve("."), encoding: "utf8" },
     );
 
-    expect.soft(run.status, run.stderr).not.toBe(0);
+    expect(run.error).toBeUndefined();
+    expect.soft(run.status, run.stderr).toBe(1);
     expect.soft(JSON.parse(readFileSync(file, "utf8"))).toEqual(raw);
     expect.soft(existsSync(backup)).toBe(true);
     expect.soft(run.stdout).not.toContain(`Migrated ${file}`);

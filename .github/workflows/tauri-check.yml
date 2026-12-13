@@ -1,7 +1,6 @@
 name: Tauri Rust Check
 
-# Fast sanity check that the desktop shell's Rust code still compiles — cargo check only,
-# no bundling. Full cross-platform builds + the GitHub Release happen on tag (release.yml).
+# Check compilation and picker scope without bundling. Cross-platform bundles are built on tags.
 on:
   pull_request:
     paths:
@@ -29,3 +28,7 @@ jobs:
       - name: cargo check
         working-directory: src-tauri
         run: cargo check --locked
+
+      - name: Desktop picker scope
+        working-directory: src-tauri
+        run: cargo test --locked --test filesystem_scope

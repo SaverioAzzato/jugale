@@ -2,7 +2,8 @@
  * Native (Tauri 2) implementation of the same `StorageProvider` surface the browser File
  * System Access path offers — desktop/mobile shells always have live read/write, so there's
  * no read-only or import/export fallback here. The dialog plugin's open() call extends the
- * fs plugin's scope to whatever the user picks, for the running session.
+ * fs plugin's scope to the user's selection. The native persisted-scope plugin keeps desktop
+ * grants available to Recent entries after the app restarts.
  */
 import { open as openDialog, save as saveDialog } from "@tauri-apps/plugin-dialog";
 import { exists, mkdir, readDir, readFile, readTextFile, remove, rename, writeTextFile } from "@tauri-apps/plugin-fs";
@@ -210,13 +211,24 @@ export async function saveJsonAsTauri(json: string, defaultName: string): Promis
   return path;
 }
 
-/** Re-resolve a native RecentRef (stored absolute path) into a live character.
- *  Throws NO_CHARACTER_JSON if the file/folder is gone (moved or deleted). */
+async function requireRecentPath(path: string): Promise<void> {
+  try {
+    if (!(await exists(path))) throw storageError("not-found", undefined, `Missing ${path}`);
+  } catch (error) {
+    // The Tauri fs plugin serializes PathForbidden as a string, including in release builds.
+    if (typeof error === "string" && error.startsWith("forbidden path:")) {
+      throw storageError("recent-permission-denied", error);
+    }
+    throw normalizeStorageError(error);
+  }
+}
+
+/** Reopen a Recent using its existing native grant. Older entries may need a fresh picker grant. */
 export async function reopenTauriPath(ref: TauriRecentRef): Promise<LoadedCharacter> {
   if (ref.kind === "folder") {
     const dirPath = ref.path;
     const jsonPath = await join(dirPath, "character.json");
-    if (!(await exists(jsonPath))) throw storageError("not-found", undefined, `Missing ${jsonPath}`);
+    await requireRecentPath(jsonPath);
     const provider = new TauriFolderProvider(jsonPath, dirPath);
     return {
       provider,
@@ -226,7 +238,7 @@ export async function reopenTauriPath(ref: TauriRecentRef): Promise<LoadedCharac
     };
   }
   const path = ref.path;
-  if (!(await exists(path))) throw storageError("not-found", undefined, `Missing ${path}`);
+  await requireRecentPath(path);
   const provider = new TauriFileProvider(path);
   return { provider, raw: await provider.read(), images: [], sourceName: await basename(path) };
 }

@@ -60,16 +60,18 @@ export default defineConfig({
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/**/*.test.{ts,tsx}", "src/test/**", "src/vite-env.d.ts"],
       thresholds: {
-        statements: 74,
-        branches: 78,
-        functions: 61,
-        lines: 74,
+        // Vitest 4 remaps coverage using the source AST. These floors were measured against
+        // v1.15.0 with the same remapper and file scope (see docs/AUTOMATION.md).
+        statements: 61.5,
+        branches: 58.7,
+        functions: 59.9,
+        lines: 63,
         "src/schema/**": { statements: 95, branches: 60, functions: 100, lines: 95 },
-        "src/model/**": { statements: 90, branches: 90, functions: 85, lines: 90 },
-        "src/state/store.ts": { statements: 80, branches: 75, functions: 80, lines: 80 },
+        "src/model/**": { statements: 90, branches: 87.5, functions: 85, lines: 90 },
+        "src/state/store.ts": { statements: 80, branches: 73.5, functions: 80, lines: 80 },
         "src/storage/{provider,tauriProvider,androidProvider,versions}.ts": {
           statements: 75,
-          branches: 70,
+          branches: 59.5,
           functions: 75,
           lines: 75,
         },

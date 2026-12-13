@@ -6,6 +6,11 @@ pub fn run() {
         // Opens external links from character data in the system browser. All platforms.
         .plugin(tauri_plugin_opener::init());
 
+    // Keep only user-selected desktop filesystem grants across restarts. The fs plugin must
+    // be initialized first so persisted-scope can restore and observe its runtime grants.
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_persisted_scope::init());
+
     // Android has no real file paths — only SAF content:// URIs, which the stock fs/dialog
     // plugins can't write back to or persist. This plugin adds SAF read/write with persistable
     // permissions; the JS side (src/storage/androidProvider.ts) drives it. Android-only.

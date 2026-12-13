@@ -209,6 +209,17 @@ export function EmptyState({
         <span className="empty-footer-sep" aria-hidden>
           ·
         </span>
+        <a
+          className="empty-footer-link"
+          href={`https://github.com/SaverioAzzato/jugale/blob/main/docs/PRIVACY.md#${t("empty.privacyAnchor")}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {t("empty.privacy")}
+        </a>
+        <span className="empty-footer-sep" aria-hidden>
+          ·
+        </span>
         <span className="empty-footer-version">{__APP_VERSION__}</span>
       </footer>
     </div>
