@@ -54,7 +54,8 @@ vi.mock("@tauri-apps/plugin-fs", () => ({
   rename: renameMock,
 }));
 
-import { openCharacterFileTauri, openCharacterFolderTauri, pickCharacterImportTargetTauri } from "./tauriProvider";
+import { exists, readTextFile } from "@tauri-apps/plugin-fs";
+import { openCharacterFileTauri, openCharacterFolderTauri, pickCharacterImportTargetTauri, reopenTauriPath } from "./tauriProvider";
 import { expectVersionStoreContract } from "../test/versionStoreContract";
 import { loadCharacter } from "../schema";
 
@@ -70,6 +71,24 @@ beforeEach(() => {
     "character-20260727-153012-184-checkpoint.json",
     JSON.stringify({ meta: { name: "Old hero" } }),
   );
+});
+
+describe("desktop Recent grants", () => {
+  it("reopens a previously granted path without opening a new dialog", async () => {
+    const result = await reopenTauriPath({ platform: "tauri", kind: "file", name: "character.json", path: "/hero/character.json" });
+    expect(result.raw).toEqual({ meta: { name: "Hero" } });
+  });
+
+  it.each(["file", "folder"] as const)("asks for a fresh grant before reading an out-of-scope %s", async (kind) => {
+    const path = kind === "file" ? "/other/character.json" : "/other";
+    const denial = "forbidden path: /other/character.json";
+    vi.mocked(exists).mockRejectedValueOnce(denial);
+    vi.mocked(readTextFile).mockClear();
+
+    await expect(reopenTauriPath({ platform: "tauri", kind, name: "Old recent", path }))
+      .rejects.toMatchObject({ code: "recent-permission-denied", cause: denial });
+    expect(readTextFile).not.toHaveBeenCalled();
+  });
 });
 
 describe("pickCharacterImportTargetTauri", () => {

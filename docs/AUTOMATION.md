@@ -11,7 +11,7 @@ Definition of Done are in [ENGINEERING.md](ENGINEERING.md).
 | `release.yml` *(added in M4)* | stable tag `vX.Y.Z` | builds desktop + a release-signed Android APK into a **draft** Release; skips `-dev` tags. |
 | `android-dev-release.yml` | tag `vX.Y.Z-dev.N` at `develop` HEAD | builds the separately-installable **JUGALE Dev** APK and attaches it to a private draft/prerelease. |
 | `pages.yml` *(added in M4)* | stable tag `vX.Y.Z` | deploys the web build to GitHub Pages; skips `-dev` tags. |
-| `tauri-check.yml` | PR touching `src-tauri/` | fast Rust `cargo check` (no bundling). |
+| `tauri-check.yml` | PR touching `src-tauri/` | locked Rust compilation and desktop picker-scope test (no bundling). |
 | `android-check.yml` | PR touching native updater/share wiring | builds a debug APK, verifies the merged manifest, then runs the pure Kotlin JVM tests. |
 
 There is intentionally **no `claude.yml`** — see "ticket → PR" below for why.
@@ -36,7 +36,7 @@ Not a secret (safe to commit): the updater **public** key lives in `tauri.conf.j
 Both web and native ship on the **same trigger** (a `v*` tag), but they reach users differently, and that asymmetry is on purpose — not an oversight:
 
 - **Web (`pages.yml`) deploys automatically, no gate.** It publishes the same `dist/` that `ci.yml` already builds on every PR, so by tag time the artifact is effectively pre-tested. It's also fully reversible: a bad deploy is undone by pushing another tag, live again in minutes. Low risk + reversible ⇒ no human in the loop.
-- **Native (`release.yml`) builds a *draft* Release you publish by hand.** The full desktop/Android bundles are built **only at tag time** (PRs only get the fast `cargo check`), so the tag is the first time those binaries exist. And once a user has downloaded a `.dmg`/`.apk` it's on their disk for good — you can't cleanly un-ship it. First-ever build + irreversible distribution ⇒ the draft is the human review gate: check the assets, then click Publish.
+- **Native (`release.yml`) builds a *draft* Release you publish by hand.** PRs check desktop Rust and the picker scope and build a debug APK for Android changes. The stable tag produces the installable release packages. Use the draft to verify those packages before making them available to users.
 
 So the draft step is a feature, not friction. The right way to *remove* it later is not to drop the gate but to **earn trust in the native artifacts** — Android is now release-signed (see below); the remaining gap is macOS notarization — and only then consider flipping `releaseDraft: false`. Until every binary is properly signed, keep the manual publish.
 
@@ -80,7 +80,7 @@ The **public** key lives in `tauri.conf.json` → `plugins.updater.pubkey` (safe
 - **pre-commit** runs version/document alignment, the dependency-notice/SBOM freshness check, lint and typecheck, providing fast feedback;
 - **pre-push** runs the full `npm run check` gate;
 - when the push contains a `v*` tag, pre-push runs `npm run check:release`: first a clean `npm ci`,
-  then the complete web gate (including the legal-artifact check) and `cargo check --locked`.
+  then the complete web gate, `cargo check --locked` and the desktop picker-scope test.
 
 The clean install on release tags is deliberate: it catches undeclared or accidentally local-only
 dependencies that can pass with an old `node_modules` but fail on a fresh GitHub runner. Hooks are a
@@ -96,12 +96,19 @@ npm run check:docs     # schema markers, documented commands and local Markdown 
 npm run check:bundle   # verify the already-built initial JS against minified/gzip budgets
 npm run test:e2e       # Playwright desktop/mobile Chromium (browser install required once)
 npm run check:ci       # local web gate + Playwright; the CI workflow's project gate
-npm run check:release  # clean install + web gate + Rust lockfile check
+npm run check:release  # clean install + web gate + locked Rust check and desktop scope test
 ```
 
 `npm run build` runs the bundle check automatically after Vite emits `dist/`; CI therefore blocks
 an entry script above 500 KiB minified or 150 KiB gzip. Lazy secondary pages, CodeMirror and the
 Three.js dice scene are intentionally outside that startup budget.
+
+Vitest 4 calculates V8 coverage from the source AST. The same 394 tests on `v1.15.0`
+measure 61.57% statements, 58.77% branches, 59.92% functions and 63.07% lines under the new
+method. The global floors in `vite.config.ts` use that reference with the same included files and
+blocking gates. The critical-area floors also reflect the new measurement. Storage branch
+coverage increased from 56.96% to 60.00% with the desktop grant tests.
+See the [Vitest migration guide](https://v4.vitest.dev/guide/migration#v8-code-coverage-major-changes).
 
 `npm run check:docs` derives the schema version from `src/schema/character.ts`, verifies the
 canonical document map, rejects missing documented npm commands and broken local Markdown targets,
@@ -115,6 +122,24 @@ their lockfile fingerprint and Package URL inventory without network access. Whe
 components/licences and commit both generated files. The full build and release gates reject stale
 artifacts. The readable notice preserves upstream licence/notice texts; the SPDX file is the
 machine-readable software bill of materials.
+
+### Dependency advisories reviewed for 1.15.1
+
+- **npm tooling.** Vite, Vitest and compatible transitive updates resolve the reported development
+  advisories. The remaining npm advisory is [GHSA-mrhx-c7xc-m3w5](https://github.com/advisories/GHSA-mrhx-c7xc-m3w5)
+  in the runtime Zod dependency. Its major upgrade and JSON input limits are tracked in
+  [#43](https://github.com/SaverioAzzato/jugale/issues/43).
+- **Native.** The updated Rust lockfile includes patched versions of the updater's TLS chain,
+  HTTP/2 and QUIC dependencies, JSON parsing and the Windows updater's ZIP libraries. The
+  desktop updater still requires signed payloads. Complete the signed update smoke test in
+  [RELEASE-TESTING.md](RELEASE-TESTING.md) before publishing the native draft.
+- **Deferred Rust advisories.** `quick-xml` 0.39 is held by `plist` and has no compatible patched
+  version for [RUSTSEC-2026-0194](https://rustsec.org/advisories/RUSTSEC-2026-0194.html) and
+  [RUSTSEC-2026-0195](https://rustsec.org/advisories/RUSTSEC-2026-0195.html). The identified paths
+  read project or app bundle metadata. JUGALE opens character data as JSON. `rkyv` 0.7 is in the
+  cross-platform lockfile but is absent from the resolved desktop and Android build graphs checked
+  for [RUSTSEC-2026-0235](https://rustsec.org/advisories/RUSTSEC-2026-0235.html). Recheck both on
+  the next native dependency update.
 
 ### Dependency-licensing check at release time
 

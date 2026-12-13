@@ -148,6 +148,22 @@ test("opens, edits HP and a resource, persists, and reloads", async ({ page }) =
   await expect(page.getByText("2/3", { exact: false })).toBeVisible();
 });
 
+test("exports the SRD attribution with a bundled example", async ({ page }) => {
+  await page.goto("/");
+  await page.getByText("Try an example", { exact: true }).click();
+  await page.getByRole("button", { name: "Warlock", exact: true }).click();
+  await expect(page.getByText("Example Warlock", { exact: true })).toBeVisible();
+  await (await toolbarAction(page, "Export JSON")).click();
+
+  await expect.poll(() => page.evaluate(() => {
+    const raw = localStorage.getItem("e2e.export");
+    return raw ? JSON.parse(raw).meta.attribution : null;
+  })).toEqual({
+    notice: expect.stringContaining("Wizards of the Coast LLC"),
+    changes: expect.stringContaining("adapts"),
+  });
+});
+
 test("downloads one prompt bundle with schema and the open character", async ({ page }) => {
   await openFile(page);
   await page.getByRole("button", { name: "GPT prompts" }).click();

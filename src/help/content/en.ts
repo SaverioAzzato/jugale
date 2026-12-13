@@ -210,7 +210,7 @@ export const helpEn: HelpCatalog = assertHelpCatalog({
         },
         {
           title: "Recent characters",
-          bullets: ["Tap a Recent entry to reopen it quickly.", "Removing an entry from Recent does not delete your original character or images."],
+          bullets: ["Tap a Recent entry to reopen it quickly. If access has expired, select the file or folder again.", "Use Clear to remove entries and any copies stored in Recent. Your original files stay in place.", "Open Privacy from the welcome screen to learn what JUGALE keeps on your device."],
           links: [{ topicId: "manage", label: "How versions work" }],
         },
       ],
