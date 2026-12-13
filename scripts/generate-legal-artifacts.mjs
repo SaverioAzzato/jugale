@@ -165,7 +165,7 @@ function checkArtifacts() {
     fail("generated notice or SBOM is missing; run `npm run legal:generate`.");
     return;
   }
-  const notices = readFileSync(noticesPath, "utf8");
+  const notices = readNormalized(noticesPath);
   const sbom = JSON.parse(readFileSync(sbomPath, "utf8"));
   if (!notices.includes(`Dependency fingerprint: sha256:${lockFingerprint}`)) {
     fail("THIRD_PARTY_NOTICES.txt does not match the current lockfiles; run `npm run legal:generate`.");

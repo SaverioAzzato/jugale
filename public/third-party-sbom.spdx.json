@@ -3,9 +3,9 @@
   "dataLicense": "CC0-1.0",
   "SPDXID": "SPDXRef-DOCUMENT",
   "name": "JUGALE third-party dependency SBOM",
-  "documentNamespace": "https://github.com/SaverioAzzato/jugale/sbom/sha256-6818bd63411c8aa8c056f03c825d59dd37193b4ee2b1fd329fc428a75eb501b4",
+  "documentNamespace": "https://github.com/SaverioAzzato/jugale/sbom/sha256-da0acb8b2fdc15dc24fde7ed3a46e5a4ede2878b155d52b747202011a33c4852",
   "creationInfo": {
-    "created": "2026-12-13T19:20:45Z",
+    "created": "2026-12-13T19:56:32Z",
     "creators": [
       "Tool: JUGALE scripts/generate-legal-artifacts.mjs"
     ]
@@ -14128,5 +14128,5 @@
       "relatedSpdxElement": "SPDXRef-Package-8a5cff91433a3f15141a8987"
     }
   ],
-  "comment": "Generated from package-lock.json and src-tauri/Cargo.lock. Lock fingerprint: sha256:6818bd63411c8aa8c056f03c825d59dd37193b4ee2b1fd329fc428a75eb501b4"
+  "comment": "Generated from package-lock.json and src-tauri/Cargo.lock. Lock fingerprint: sha256:da0acb8b2fdc15dc24fde7ed3a46e5a4ede2878b155d52b747202011a33c4852"
 }
