@@ -9,7 +9,7 @@ Preserved texts below are copied verbatim from dependency packages and deduplica
 A component without a packaged text is still listed with its declared SPDX expression and source.
 
 Generated from: package-lock.json and src-tauri/Cargo.lock
-Dependency fingerprint: sha256:6818bd63411c8aa8c056f03c825d59dd37193b4ee2b1fd329fc428a75eb501b4
+Dependency fingerprint: sha256:da0acb8b2fdc15dc24fde7ed3a46e5a4ede2878b155d52b747202011a33c4852
 Components: 588 (39 npm, 549 Cargo)
 
 COMPONENT INVENTORY
